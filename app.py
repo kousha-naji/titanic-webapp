@@ -1,39 +1,20 @@
-from preprocessor import Preprocessor
-import joblib
-import pandas as pd
 import gradio as gr
 
-loaded_model = joblib.load('titanic_model.pkl')
-loaded_preprocessor = joblib.load('preprocessor.pkl')
+with gr.Blocks() as demo:
+    gr.Markdown("# Interaction Test")
 
-def predict_survival(pclass, sex, age, fare, sibsp, parch):
+    gr.Dropdown(
+        choices=["male", "female"],
+        label="Dropdown Test",
+        interactive=True
+    )
 
-    passenger = pd.DataFrame([{
-        'Pclass': pclass,
-        'Sex': sex,
-        'Age': age,
-        'Fare': fare,
-        'SibSp': sibsp,
-        'Parch': parch
-    }])
+    gr.Radio(
+        choices=["male", "female"],
+        label="Radio Test",
+        interactive=True
+    )
 
-    passenger_preprocessed = loaded_preprocessor.transform(passenger)
+    gr.Button("Test Button")
 
-    prediction = loaded_model.predict(passenger_preprocessed)
-
-    if prediction[0] == 1:
-        return "This passenger is predicted to survive!"
-    else:
-        return "This passenger is predicted not to survive."
-
-
-result = predict_survival(
-    pclass=3,
-    sex='male',
-    age=22,
-    fare=7.25,
-    sibsp=0,
-    parch=0
-)
-
-print(result)
+demo.launch()
